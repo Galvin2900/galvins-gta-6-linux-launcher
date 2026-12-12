@@ -2,12 +2,12 @@
 
 A free, open-source Linux-first launcher and RDNA2-to-Vulkan/SPIR-V translation prototype built around Linux desktop workflows on Arch Linux (including KDE Plasma and Hyprland setups) and dedicated GPU hardware.
 
-> **Disclaimer:** Independent work-in-progress research and launcher prototype. It does not distribute game binaries or bypass DRM.
+> **Disclaimer:** Independent work-in-progress launcher and environment prototype. It does not bundle, host, or bypass game files or DRM.
 
 ## License
 Licensed under **GPL-3.0** (free software). You may use, study, modify, and share this project under the terms of the GNU General Public License v3.0.
 
-## What's Currently in the Repo
+## Current Files in the Repo
 * `scarlett_launcher.py` — Launcher entry point and workflow orchestration.
 * `scarlett_host.cpp` — Core C++ host runtime.
 * `scarlett_vk_window.hpp` & `scarlett_shaders_spv.hpp` — Vulkan windowing and SPIR-V shader plumbing.
@@ -17,6 +17,6 @@ Licensed under **GPL-3.0** (free software). You may use, study, modify, and shar
 
 ## Current Status
 * [x] Iterative C++ / Vulkan / RDNA2 lifter prototypes (`scarlett_host`, `rdna2_to_spirv`, `scarlett_vk_window`)
-* [x] Public GPL-3.0 GitHub repository (`Galvin2900/scarlett-native`)
+* [x] GitHub repository (`Galvin2900/galvins-gta-6-linux-launcher`) under GPL-3.0
 * [ ] Clean build system (`CMakeLists.txt` / `Makefile`) and documented build steps
 * [ ] End-to-end runtime integration and Linux testing
