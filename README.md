@@ -2,7 +2,7 @@
 
 A free, open-source Linux-first launcher and RDNA2-to-Vulkan/SPIR-V translation prototype built around Linux desktop workflows on Arch Linux (including KDE Plasma and Hyprland setups) and dedicated GPU hardware.
 
-> **Disclaimer:** Independent work-in-progress launcher and environment prototype. It does not bundle, host, or bypass game files or DRM.
+> **Disclaimer:** Independent work-in-progress launcher and environment prototype. It does not include or distribute game or binary files.
 
 ## License
 Licensed under **GPL-3.0** (free software). You may use, study, modify, and share this project under the terms of the GNU General Public License v3.0.
