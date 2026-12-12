@@ -1,0 +1,5 @@
+*.bak*
+scarlett_host
+pe_boot_probe
+__pycache__/
+*.pyc
