@@ -1,4 +1,4 @@
-# Galvin's GTA 6 Launcher (`scarlett-native`)
+# Galvins GTA 6 Linux Launcher (`scarlett-native`)
 
 A free, open-source Linux-first launcher and RDNA2-to-Vulkan/SPIR-V translation prototype built around Linux desktop workflows on Arch Linux (including KDE Plasma and Hyprland setups) and dedicated GPU hardware.
 
