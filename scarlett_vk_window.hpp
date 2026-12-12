@@ -45,6 +45,33 @@ inline std::atomic<uint32_t> g_virtual_pad_buttons{0};
 inline std::atomic<uint64_t> g_virtual_pad_seq{1};
 inline std::atomic<uint8_t>  g_virtual_kbd_vk{0};
 
+
+static int scarlett_env_int(const char* name, int fallback) {
+    const char* v = std::getenv(name);
+    if (!v || !*v) return fallback;
+    int parsed = std::atoi(v);
+    return parsed > 0 ? parsed : fallback;
+}
+
+static Uint32 scarlett_sdl_window_flags() {
+    Uint32 flags = SDL_WINDOW_VULKAN | SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE;
+    const char* mode = std::getenv("SCARLETT_WINDOW_MODE");
+    std::string m = mode ? mode : "";
+    for (char& c : m) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+
+    const char* fs_env = std::getenv("SCARLETT_FULLSCREEN");
+    const char* bl_env = std::getenv("SCARLETT_BORDERLESS");
+    bool want_fs = (m == "fullscreen") || (fs_env && std::atoi(fs_env) != 0 && m != "windowed");
+    bool want_bl = (m == "borderless") || (bl_env && std::atoi(bl_env) != 0);
+
+    if (want_bl) {
+        flags |= SDL_WINDOW_BORDERLESS | SDL_WINDOW_FULLSCREEN_DESKTOP;
+    } else if (want_fs) {
+        flags |= SDL_WINDOW_FULLSCREEN;
+    }
+    return flags;
+}
+
 class ScarlettVkWindow {
 public:
     static ScarlettVkWindow& instance() {
@@ -265,11 +292,14 @@ private:
             std::fprintf(stderr, "[VK-WIN] SDL_Init failed: %s\n", SDL_GetError());
             return;
         }
+        const int win_w = scarlett_env_int("SCARLETT_WIDTH", static_cast<int>(kWinW));
+        const int win_h = scarlett_env_int("SCARLETT_HEIGHT", static_cast<int>(kWinH));
+        const Uint32 win_flags = scarlett_sdl_window_flags();
         SDL_Window* win = SDL_CreateWindow(
             "Scarlett Native | Booting...",
             SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-            static_cast<int>(kWinW), static_cast<int>(kWinH),
-            SDL_WINDOW_VULKAN | SDL_WINDOW_SHOWN);
+            win_w, win_h,
+            win_flags);
         if (!win) {
             std::fprintf(stderr, "[VK-WIN] SDL_CreateWindow failed: %s\n", SDL_GetError());
             return;
