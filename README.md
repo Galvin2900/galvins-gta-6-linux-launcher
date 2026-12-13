@@ -1,4 +1,4 @@
-# Galvins GTA 6 Linux Launcher (`scarlett-native`)
+# Galvins GTA 6 Native Linux Launcher (`scarlett-native`)
 
 A **native Linux** GUI launcher and RDNA2-to-Vulkan/SPIR-V host runtime prototype—built to run directly on Linux with **no Wine, no Proton, and no DXVK/VKD3D compatibility layers**.
 

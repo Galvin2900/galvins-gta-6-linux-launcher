@@ -85,7 +85,7 @@ def install_desktop_entry() -> Path:
         "[Desktop Entry]\n"
         "Type=Application\n"
         "Version=1.0\n"
-        "Name=Galvins GTA 6 Launcher\n"
+        "Name=Galvins GTA 6 Native Linux Launcher\n"
         "Comment=Configure FPS cap/uncap, display mode, resolution, and launch\n"
         f"Exec=python3 {launcher_path}\n"
         f"Path={ROOT_DIR}\n"
@@ -266,7 +266,7 @@ def apply_modern_theme(root: tk.Tk) -> None:
 class LauncherGUI:
     def __init__(self, root: tk.Tk):
         self.root = root
-        self.root.title("Galvins GTA 6 Launcher")
+        self.root.title("Galvins GTA 6 Native Linux Launcher")
         self.root.minsize(660, 420)
         self.root.geometry("680x440")
         apply_modern_theme(root)
@@ -286,7 +286,7 @@ class LauncherGUI:
         main = ttk.Frame(root, padding=12)
         main.pack(fill="both", expand=True)
 
-        ttk.Label(main, text="Galvins GTA 6 Launcher", style="Header.TLabel").pack(anchor="w")
+        ttk.Label(main, text="Galvins GTA 6 Native Linux Launcher", style="Header.TLabel").pack(anchor="w")
 
         # 1. Game executable selector
         exe_row = ttk.Frame(main)
